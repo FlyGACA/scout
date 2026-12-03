@@ -1,0 +1,4 @@
+# Default owner for everything in this repository.
+# Add more specific patterns below if parts of the tree have other owners;
+# the last matching pattern takes precedence.
+* @iflygaca
