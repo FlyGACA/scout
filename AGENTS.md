@@ -37,44 +37,18 @@ Do not edit the gate or its tests to make a finding disappear. Fix the content, 
 
 The installer and these tasks do not run git. Commit, push, and open PRs are separate, explicit steps.
 
-## Git & GitHub workflow
+## Git & GitHub workflow (all Wakers and agents)
 
-This section applies to every Waker (مهندس البرمجيات, مهندس العمليات, مطوّر الواجهات, دعم شرّفونا) and to every coding agent or assistant working in this repository.
+Enforced by branch protection on main; a brief never overrides these rules.
 
-### 1. Branches and worktrees
+1. **Branching:** never commit/push to `main`, never force-push. Every task: `git fetch origin` then branch from `origin/main` (not a local branch). Name: `<type>/<topic>-<YYYYMMDD>`, type in `fix|feat|docs|ci|eval|chore`. One task = one branch = one PR. Use `git worktree`; remove worktree and local branch after the PR is opened.
 
-- Cut a new branch from the latest `origin/main` for every task — never commit directly to `main`.
-- Name branches `<type>/<short-topic>-<YYYYMMDD>` (for example `docs/git-workflow-20261203`); one task per branch.
-- Keep the primary checkout on `main` and do the work in a separate worktree or clone.
-- Rebase or merge `origin/main` before opening or updating a pull request. Do not force-push a branch under review.
+2. **Pull requests:** always Draft; only Adel marks ready and merges; agents never merge/approve/dismiss. Title `"<type>: <what changed>"`. Body sections in order: **What changed**; **Verified** (exact commands + results, no unverified claims); **Not verified / residual risk**; **Reviewer requested** (مدقق الأنظمة for any GACAR/SANS/AIP/regulatory wording, مختبر الجودة for UI/flow). Keep PRs small; split unrelated changes.
 
-### 2. Pull requests
+3. **Gates before PR:** `npm install` and `npm run check` (install/site build checks, ad-copy lint, repository gate and unit tests). *(Script names reflect this repo's `package.json`.)*
 
-- Open every change as a **draft pull request** against `main`, with what changed, why, and how it was verified.
-- Do not merge into `main`, do not enable auto-merge, and do not change repository settings (branch protection, rulesets, secrets, environments); the owner performs those actions.
-- Do not deploy, publish, tag or trigger release workflows without the owner's explicit approval for that action.
-- Never commit secrets or credentials.
+4. **Red lines:** no secrets/tokens/keys anywhere (code, briefs, PR text, logs, memory, knowledge); never add repo secrets — report missing and stop. No production changes (deploys, Vercel/Cloudflare/HF settings, DNS, billing); if a fix is config-only, write exact steps and stop. No external communication from a repo task. Regulatory text: no new numbers without a cited GACAR/AIP source; uncertain items marked «يحتاج تحقق» and routed to مدقق الأنظمة.
 
-### 3. Gates
+5. **Ownership:** one primary writer per repo — **مهندس البرمجيات (Software Engineer)** writes the code; **مهندس العمليات (Operations Engineer)** owns `.github/`, infrastructure and deploy configuration; **مطوّر الواجهات (Frontend Developer)** owns the UI layer of the flygaca websites; **دعم شرّفونا (Sharrafona support)** delivers drafts only, in the Sharrafona repository, and does not write to other repositories. Writers/advisors/analysts deliver drafts under `docs/audits/` or `docs/drafts/` on their own branch and do not edit `src/`, `evals/` or `landing/` unless a brief explicitly assigns the file set. Reviewers comment on PRs, never push to the author's branch. Scheduled automations are report-only: no branches, commits or PRs.
 
-Run these checks in order before opening or updating a pull request. They are the local commands that match this repository's actual tooling and CI.
-
-| Gate | Command |
-| --- | --- |
-| Install | `npm install` |
-| Full check | `npm run check` |
-
-`check` runs the install/site build checks, ad-copy lint, the repository gate and the unit tests.
-
-### 4. Review and hand-off
-
-- The owner reviews and merges. Address review comments on the same branch; do not open a replacement pull request unless asked.
-- Keep each pull request scoped to one task; split unrelated changes into separate pull requests.
-- Delete the local branch and worktree after the pull request is open. The owner handles the remote branch after merge.
-
-### 5. Ownership
-
-- **مهندس البرمجيات (Software Engineer)** — the code author for this repository.
-- **مهندس العمليات (Operations Engineer)** — owns `.github/` workflows, CI configuration and infrastructure.
-- **مطوّر الواجهات (Frontend Developer)** — owns the UI layer of the flygaca websites.
-- **دعم شرّفونا (Sharrafona support)** — delivers drafts only, in the Sharrafona repository, and does not write to other repositories.
+6. **Reporting:** only verified facts with command, commit SHA and PR URL. If a finding contradicts an earlier report (e.g. already fixed on main), say so and name the commit. Max 3–5 agent sessions per repo at once; if the daemon/runner is saturated, wait, don't loop.
