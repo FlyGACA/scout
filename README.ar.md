@@ -69,6 +69,12 @@ node scripts/gate.mjs --only links --external   # يفحص الروابط الخ
 
 **مهام Qoder المجدولة:** الملف [`.qoder/scheduled_tasks.json`](.qoder/scheduled_tasks.json) فيه فرز لنتائج الفاحص من الاثنين للجمعة، وتحديث أسبوعي للمصادر، ومراجعة أسبوعية لسجل المستودعات. تعليماتها في [`.qoder/prompts/`](.qoder/prompts/). المهام توقف في تاريخ `expiresAt` داخل الملف، والأمر `node scripts/regenerate-scheduled-tasks.mjs` يمددها سبعة أيام من اليوم.
 
+## معاينة
+
+![لوحة scout كما عُرضت محليًا من site/index.html](.github/readme/dashboard-preview.jpg)
+
+عرض محلي لملف `site/index.html` عند الإيداع `f86c0a4` مع حجب الطلبات الخارجية. عدد الأيام المتبقية يحسبه المتصفح يوم الالتقاط (2026-12-04)، وبقية الأرقام من الملفات التي تسميها الصفحة.
+
 ## وين كل شيء؟
 
 | المسار | وش فيه |
