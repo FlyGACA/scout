@@ -21,6 +21,12 @@ FlyGACA's Claude Code setup and ad-operations guardrails. It covers four jobs:
 
 **Contents:** [Quick start](#quick-start) · [What is where](#what-is-where) · [From ad draft to review](#from-ad-draft-to-review) · [What gets installed](#what-gets-installed) · [Ad copy checks](#ad-copy-checks) · [Content gate](#content-gate) · [The dashboard](#the-dashboard) · [What is verified](#what-is-verified) · [Contributing and security](#contributing-and-security) · [Licence](#licence)
 
+## Preview
+
+![Scout dashboard overview rendered locally from site/index.html](.github/readme/dashboard-preview.jpg)
+
+Local render of `site/index.html` at commit `f86c0a4`, with external requests blocked. The days-left figure is worked out by the browser on the day of capture (2026-12-04); every other number comes from the files the page names.
+
 ## Quick start
 
 ### Install
