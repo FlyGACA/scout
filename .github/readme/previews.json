@@ -1,0 +1,13 @@
+{
+  "max_age_days": 120,
+  "previews": [
+    {
+      "image": ".github/readme/dashboard-preview.jpg",
+      "sources": [
+        "site/index.html"
+      ],
+      "captured": "2026-12-04",
+      "sources_sha256": "f677c9fcadc456baf6c89f346e2de5b2977c409ca28d697da08051f7295a5baa"
+    }
+  ]
+}
