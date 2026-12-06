@@ -166,3 +166,9 @@ Never open a public issue for a vulnerability: use this repository's **Security*
 © FlyGACA. No open-source licence has been granted for this repository; contact i@flygaca.com for permission to reuse any part of it.
 
 Fly GACA is an independent educational platform, not affiliated with, endorsed by, or operated by GACA or the Government of Saudi Arabia. GACA ([gaca.gov.sa](https://gaca.gov.sa)) is always the authoritative source.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Developer tooling and content guardrails from a Saudi startup, reflecting the responsible, home-grown technology Vision 2030 encourages.
