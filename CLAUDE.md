@@ -2,6 +2,10 @@
 
 FlyGACA's Claude Code setup (advisor, `repo-scout` agent, ads guard hook, installer), the ads playbook with its copy checker, and the FlyGACA content gate for Markdown, which Qoder also runs. See `README.md`, `PLAN.md`, `ads/PLAYBOOK.md` and, for the content policies, `AGENTS.md` and `.qoder/rules/`.
 
+The shared agent rules in `AGENTS.md` are imported here, so Claude Code loads them with this file:
+
+@AGENTS.md
+
 ## Commands
 
 | Task | Command |
